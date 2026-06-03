@@ -6,80 +6,82 @@ Dùng sau khi nhóm đã có evidence. Mục tiêu là chốt một build slice 
 
 Gom theo **workflow/pain**, không gom theo tên feature.
 
-Ví dụ cụm tốt:
+**Cụm 1: "Không biết tiền đi đâu cuối tháng"**
+- User dùng MoMo hằng ngày nhưng không có thói quen ghi chép chi tiêu
+- Cuối tháng phải mở lại lịch sử giao dịch, xem từng dòng, tự tổng hợp thủ công
+- Không có công cụ nào đủ nhanh để ghi trong lúc chi tiêu
 
-- "Không biết chọn chuyên khoa"
-- "Không hiểu vì sao bị tính phí"
-- "Muốn sửa output nhưng không có chỗ sửa"
-- "Bot trả lời tự tin nhưng không dẫn nguồn"
+**Cụm 2: "Mọi tool ghi chi tiêu đều có friction quá cao"**
+- Moni: phải tìm trong app MoMo → lag → ít tính năng → bỏ cuộc
+- App chuyên dụng (Money Lover): phải mở app riêng → nhập form → chọn category → lưu
+- Kết quả: không ai duy trì được habit ghi chép
+
+**Cụm 3: "AI từ chối thay vì hỗ trợ"**
+- Moni từ chối câu hỏi ngoài lịch sử giao dịch, không hỏi lại, không fallback
+- User không có bước tiếp theo → mất tin tưởng vào AI tài chính
 
 ## 2. Viết insight
 
-Form:
-
 ```text
-User [segment] không chỉ cần [surface need].
-Họ thật ra cần [deeper need],
-vì [evidence pattern].
-```
-
-Ví dụ:
-
-```text
-Người lần đầu đi khám không chỉ cần danh sách chuyên khoa.
-Họ cần hỗ trợ ra quyết định an toàn,
-vì nhiều review/observation cho thấy họ không biết triệu chứng của mình nên đi khoa nào.
+User đi làm quản lý tài chính cá nhân không chỉ cần "một app phân loại chi tiêu".
+Họ thật ra cần một cách ghi chép không có friction — nhanh như nhắn tin,
+không cần mở thêm app, không cần nhớ bất kỳ format nào,
+vì evidence cho thấy mọi friction nhỏ (lag, phải tìm, phải nhập form) đều đủ để
+phá vỡ habit ghi chép.
 ```
 
 ## 3. Viết opportunity
 
-Form:
-
 ```text
-Cơ hội là dùng AI để [augment/automate hành động hẹp],
-giúp user [kết quả],
-trong khi vẫn kiểm soát [failure/risk].
+Cơ hội là dùng AI để nhận câu chat tự nhiên về chi tiêu,
+tự extract số tiền + category + thời gian và ghi vào log tự động,
+giúp user có log chi tiêu chính xác mà không thay đổi hành vi hằng ngày,
+trong khi vẫn kiểm soát được trường hợp câu thiếu thông tin (hỏi lại hoặc gán Khác).
 ```
 
 ## 4. Chọn build slice
 
-Build slice tốt phải qua 5 câu hỏi:
-
-| Câu hỏi | Đạt khi |
+| Câu hỏi | Đánh giá |
 |---|---|
-| User cụ thể chưa? | Nói được ai dùng, trong bối cảnh nào. |
-| Task đủ hẹp chưa? | Demo được trong 3-5 phút. |
-| AI decision rõ chưa? | AI gợi ý/tự làm một việc cụ thể. |
-| Failure path rõ chưa? | Có một case AI không chắc hoặc sai để test. |
-| Có evidence không? | Có bằng chứng từ self-use/review/user/competitor. |
+| User cụ thể chưa? | ✅ Người đi làm dùng MoMo hằng ngày, muốn biết tiền đi đâu cuối tháng |
+| Task đủ hẹp chưa? | ✅ Nhắn 1 câu → AI ghi vào log → hỏi thống kê → AI trả lời. Demo được trong 3 phút |
+| AI decision rõ chưa? | ✅ AI extract: số tiền + category + ngày từ câu text tự nhiên |
+| Failure path rõ chưa? | ✅ Câu thiếu số tiền hoặc category mơ hồ → AI hỏi lại hoặc gán "Khác" |
+| Có evidence không? | ✅ Self-use Moni + competitor analysis + pain observation |
+
+→ **Build slice đạt đủ 5 tiêu chí. Giữ nguyên.**
 
 ## 5. Quyết định: giữ, giảm scope, hay đổi hướng?
 
-| Tình huống | Quyết định |
+| Tình huống | Đánh giá |
 |---|---|
-| Evidence yếu, user mơ hồ | Dừng build sâu; quay lại research 20 phút. |
-| Ý tưởng quá rộng | Giữ domain, cắt xuống một flow. |
-| AI không cần thiết | Dùng rule/manual prototype; ghi rõ vì sao không dùng AI sâu. |
-| Rủi ro cao | Chọn augmentation hoặc conditional automation. |
-| Không demo được trong 1 ngày | Đưa phần lớn vào backlog, giữ một path nhỏ. |
+| Evidence yếu, user mơ hồ | ❌ Evidence có từ self-use, rõ |
+| Ý tưởng quá rộng | ⚠️ Scope đã cắt: chỉ text, không có chart/ảnh, không auth |
+| AI không cần thiết | ❌ AI cần thiết để extract từ câu tự nhiên — rule-based không đủ |
+| Rủi ro cao | ✅ Augmentation — user có thể sửa nếu AI gán sai |
+| Không demo được trong 1 ngày | ✅ Demo được: chat → ghi → hỏi thống kê |
+
+**Quyết định: Giữ scope hiện tại.**
 
 ## 6. Câu chốt cuối
 
-Điền câu này trước khi rời lớp:
-
 ```text
-Dựa trên [evidence],
-nhóm sẽ build [prototype slice],
-cho [user],
-để giải quyết [pain],
-bằng cách AI [augment/automate task],
-và sẽ test failure path [failure mode].
+Dựa trên self-use evidence (Moni lag + discovery problem + intent coverage hẹp)
+và competitor analysis (chat-first < form-based về friction),
+nhóm sẽ build chat-based AI expense tracker,
+cho người dùng MoMo đang không có thói quen ghi chép chi tiêu vì tool quá phức tạp,
+để giải quyết pain: không biết tiền đi đâu cuối tháng,
+bằng cách AI tự extract số tiền + category + ngày từ câu chat tự nhiên và ghi vào log,
+và sẽ test failure path: câu thiếu số tiền hoặc mô tả quá mơ hồ.
 ```
 
 ## 7. Backlog
 
 Những thứ **không build trong Day 06**:
 
-- 
-- 
-- 
+- Nhận diện ảnh hoá đơn / bill
+- Dashboard chart / visualization
+- User-defined category
+- Authentication / multi-user
+- Export CSV / báo cáo định kỳ
+- Tích hợp trực tiếp với MoMo API
